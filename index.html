@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio pribadi [Nama Kamu] - [Profesi/Spesialisasi]" />
+  <title>[Nama Kamu] — Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">[NamaKamu]<span>.</span></a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="#karya">Karya</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kontak" class="nav-cta">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Tersedia untuk proyek & kolaborasi</span>
+        <h1>
+          Halo, saya [Nama Kamu].<br />
+          Saya merancang <span class="highlight">[produk digital / antarmuka web]</span> yang berdampak.
+        </h1>
+        <p class="hero-desc">
+          Seorang [Profesi Kamu, misal: Frontend Developer / UI/UX Designer] berbasis di Indonesia yang membantu bisnis mengubah ide kompleks menjadi pengalaman digital yang sederhana dan efektif.
+        </p>
+        <div class="hero-actions">
+          <a href="#karya" class="btn btn-primary">Lihat Karya Pilihan</a>
+          <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karya Pilihan -->
+    <section id="karya" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Karya Pilihan</h2>
+          <p>Beberapa studi kasus proyek terbaru yang pernah saya kerjakan.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Proyek 1 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <!-- Ganti div di bawah ini dengan: <img src="proyek-1.webp" alt="Deskripsi proyek"> -->
+              <div class="thumb-placeholder">Preview Proyek 01</div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span>UI/UX Design</span>
+                <span>Web App</span>
+              </div>
+              <h3>Redesign Aplikasi Keuangan Pribadi</h3>
+              <p>Menyederhanakan alur pencatatan pengeluaran harian dan meningkatkan retensi pengguna aktif sebesar 32% dalam 3 bulan.</p>
+              <a href="#" class="project-link">Baca Studi Kasus →</a>
+            </div>
+          </article>
+
+          <!-- Proyek 2 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <div class="thumb-placeholder">Preview Proyek 02</div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span>Frontend</span>
+                <span>E-Commerce</span>
+              </div>
+              <h3>Platform Katalog Produk Lokal</h3>
+              <p>Membangun storefront responsif dengan waktu muat di bawah 1,2 detik sehingga mempercepat proses checkout pelanggan.</p>
+              <a href="#" class="project-link">Lihat Demo →</a>
+            </div>
+          </article>
+
+          <!-- Proyek 3 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <div class="thumb-placeholder">Preview Proyek 03</div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span>Branding</span>
+                <span>Landing Page</span>
+              </div>
+              <h3>Identitas Visual & Web Agensi Kreatif</h3>
+              <p>Merancang sistem desain modular dan halaman profil perusahaan yang meningkatkan permintaan konsultasi klien.</p>
+              <a href="#" class="project-link">Baca Studi Kasus →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang & Keahlian -->
+    <section id="tentang" class="section section-alt">
+      <div class="container about-grid">
+        <div>
+          <h2>Tentang Saya</h2>
+          <p>
+            Saya memiliki ketertarikan mendalam pada persimpangan antara estetika desain dan fungsionalitas teknis. Selama [X] tahun terakhir, saya fokus membantu tim dan klien membangun solusi yang tidak hanya terlihat rapi, tetapi juga mudah digunakan oleh audiens mereka.
+          </p>
+          <p>
+            Di luar pekerjaan utama, saya senang mengeksplorasi sistem desain, menulis catatan teknis, dan terus mempelajari perkembangan teknologi web modern.
+          </p>
+        </div>
+
+        <div>
+          <h3>Keahlian & Alat Utama</h3>
+          <ul class="skills-list">
+            <li>HTML5 & Semantic Web</li>
+            <li>CSS3 / Tailwind CSS</li>
+            <li>JavaScript (ES6+)</li>
+            <li>UI/UX Design</li>
+            <li>Figma</li>
+            <li>Responsive Layout</li>
+            <li>Git & GitHub</li>
+            <li>Web Performance</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="section">
+      <div class="container contact-box">
+        <h2>Mari Berkolaborasi</h2>
+        <p>Punya ide proyek menarik atau lowongan yang sesuai dengan keahlian saya? Jangan ragu untuk mengirim pesan.</p>
+        <a href="mailto:emailkamu@domain.com" class="btn btn-primary">emailkamu@domain.com</a>
+        <div class="social-links">
+          <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Dribbble</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 [Nama Kamu]. Dibuat dengan HTML & CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
