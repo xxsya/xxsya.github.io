@@ -4,320 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achmad Rasya Adiwidjaya - Portofolio</title>
-<meta name="description" content="Portofolio Achmad Rasya Adiwidjaya, mahasiswa Mekatronika dan Kecerdasan Buatan UPI: machine learning, computer vision, dan robotika.">
+<meta name="description" content="Portofolio Achmad Rasya Adiwidjaya, mahasiswa Mekatronika dan Kecerdasan Buatan UPI: machine learning dan IoT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --sand: #f8eecf; --paper: #fffaea; --bark: #3a2e1d; --moss: #9fb56f;
-    --moss-dark: #567226; --ochre: #e3a53a; --ochre-text: #a8660a; --peach: #efab7e;
-    --stone: #6a5e46; --line: #e2d3a6; --on-moss: #fffaea;
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ink: #111; --paper: #fff; --gray: #6a6a6a; --soft: #f4f4f4; --line: #e3e3e3;
+    --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --side: 42vw;
   }
-
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--sand); color: var(--bark); font: 1rem/1.65 var(--sans); }
-  a { color: var(--moss-dark); text-underline-offset: 3px; }
-  a:hover { color: var(--ochre-text); }
-  :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; border-radius: 3px; }
-  .w { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.05rem/1.75 var(--font); }
+  ::selection { background: var(--ink); color: var(--paper); }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 
-  /* Navigasi atas */
-  header.top {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--sand) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  header.top .w { display: flex; align-items: center; justify-content: space-between; height: 3.75rem; }
-  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--bark); }
-  nav { display: flex; align-items: center; gap: 1.5rem; }
-  nav a.l { color: var(--bark); text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
-  nav a.l:hover, nav a.l[aria-current="true"] { border-color: var(--ochre); color: var(--bark); }
-
-  /* Hero */
-  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .topo { position: absolute; right: -8%; top: -10%; width: 70%; max-width: 780px; color: var(--moss); opacity: 0.35; pointer-events: none; }
-  .hero .w { position: relative; padding-top: 5rem; padding-bottom: 5rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
-  .photo { position: relative; margin: 0; width: 320px; aspect-ratio: 4 / 5; }
-  .photo::before { content: ""; position: absolute; inset: 16px -16px -16px 16px; background: var(--ochre); border-radius: 999px 999px 18px 18px; }
-  .photo img, .photo .ph { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 999px 999px 18px 18px; }
-  .photo img { object-fit: cover; background: var(--moss); }
-  .photo .ph { display: grid; place-items: center; background: var(--moss); font-family: var(--serif); font-weight: 900; font-size: 5rem; color: var(--bark); }
-  .status {
-    display: inline-flex; align-items: center; gap: 0.6rem;
-    background: #f2c35f; color: var(--bark);
-    padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; margin-bottom: 1.75rem;
-  }
-  .status i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--moss-dark); display: block; }
-  h1 {
-    font-family: var(--serif); font-weight: 900; letter-spacing: -0.035em; line-height: 0.92;
-    font-size: clamp(2.6rem, 6.2vw, 5rem); overflow-wrap: anywhere; margin: 0 0 1.75rem; color: var(--moss-dark);
-  }
-  h1 span { display: block; }
-  h1 span + span { color: var(--ochre-text); padding-left: clamp(1rem, 8vw, 6rem); }
-  .lead { font-size: 1.2rem; max-width: 36rem; margin: 0 0 2rem; }
-  .cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-  .btn {
-    display: inline-block; padding: 0.75rem 1.5rem; font-weight: 600; text-decoration: none;
-    border: 2px solid var(--moss-dark); border-radius: 4px;
-  }
-  .btn.fill { background: var(--moss-dark); color: var(--on-moss); }
-  .btn.fill:hover { background: var(--ochre); border-color: var(--ochre); color: var(--bark); }
-  .btn.line { color: var(--moss-dark); }
-  .btn.line:hover { background: var(--moss-dark); color: var(--on-moss); }
+  /* Sisi kiri: foto dan nama */
+  .side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: #1a1a1a; color: #fff; overflow: hidden; }
+  .side img, .side .ph { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .side img { object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .side .ph { display: grid; place-items: center; font-weight: 800; font-size: 12rem; letter-spacing: -0.06em; color: #2b2b2b; }
+  .side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.88) 0, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0) 75%); }
+  .cap { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 3rem clamp(1.5rem, 4vw, 3.5rem); }
+  .status { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.95rem; margin: 0 0 1.25rem; }
+  .status i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #fff; display: block; }
+  h1 { font-weight: 800; font-size: clamp(2.3rem, 4.2vw, 3.8rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 1rem; }
+  .role { margin: 0; max-width: 24em; color: #e2e2e2; font-size: 1.05rem; line-height: 1.5; }
   @media (prefers-reduced-motion: no-preference) {
-    .hero .status, .hero h1 span, .hero .lead, .hero .cta { animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; }
-    .hero h1 span:nth-child(1) { animation-delay: 0.1s; }
-    .hero h1 span:nth-child(2) { animation-delay: 0.22s; }
-    .hero .lead { animation-delay: 0.36s; }
-    .hero .cta { animation-delay: 0.46s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+    .cap > * { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+    .cap > :nth-child(2) { animation-delay: 0.1s; }
+    .cap > :nth-child(3) { animation-delay: 0.2s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
   }
 
-  /* Bagian umum */
-  section { padding: 5rem 0; scroll-margin-top: 3.75rem; }
-  section + section { border-top: 1px solid var(--line); }
-  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 2rem; }
-  p { margin: 0 0 1rem; max-width: 62ch; }
+  /* Sisi kanan: isi */
+  .main { margin-left: var(--side); padding: 0 clamp(1.5rem, 6vw, 5rem); }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: flex-end; gap: 0.3rem; padding: 1rem 0; margin: 0 -0.5rem; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); }
+  .top a { text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.35rem 0.9rem; border-radius: 999px; color: var(--gray); }
+  .top a:hover { color: var(--ink); background: var(--soft); }
+  .top a[aria-current="true"] { color: #fff; background: var(--ink); }
 
-  /* Tentang */
-  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3.5rem; align-items: start; }
-  dl.facts { margin: 0; background: var(--paper); border: 1px solid var(--line); border-top: 6px solid var(--ochre); padding: 1.25rem 1.5rem; }
-  dl.facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px dashed var(--line); }
-  dl.facts div:last-child { border: 0; }
-  dl.facts dt { color: var(--stone); }
-  dl.facts dd { margin: 0; font-weight: 600; text-align: right; }
+  section { padding: 5rem 0; scroll-margin-top: 3rem; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; padding-top: 3rem; }
+  h2 { font-weight: 800; font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 2rem; }
+  p { margin: 0 0 1rem; max-width: 60ch; }
+  .lead { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.02em; }
+  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.7rem 2rem; margin: 2.5rem 0 0; }
+  dl.facts dt { color: var(--gray); }
+  dl.facts dd { margin: 0; font-weight: 600; }
 
-  /* Proyek */
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.75rem 0 1.75rem; }
-  .filters button {
-    font: inherit; cursor: pointer; background: transparent; color: var(--bark);
-    border: 1.5px solid var(--line); border-radius: 999px; padding: 0.3rem 1.1rem;
-  }
-  .filters button:hover { border-color: var(--moss); }
-  .filters button[aria-pressed="true"] { background: var(--moss-dark); color: var(--on-moss); border-color: var(--moss-dark); }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .card {
-    background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .card:hover { transform: translateY(-4px); border-color: var(--moss); }
-  .card[hidden] { display: none; }
-  .card.big { grid-column: 1 / -1; flex-direction: row; }
-  .thumb { background: var(--moss); color: var(--bark); display: grid; place-items: center; min-height: 9rem; font-family: var(--serif); font-weight: 900; font-size: 3.2rem; letter-spacing: -0.03em; }
-  .card:nth-child(2) .thumb { background: var(--ochre); }
-  .card:nth-child(3) .thumb { background: var(--peach); }
-  .card:nth-child(4) .thumb { background: #cbd890; }
-  .card.big .thumb { flex: 0 0 38%; font-size: 5rem; }
-  .body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
-  .card h3 { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.5rem; }
-  .card p { font-size: 0.97rem; }
-  .tags { list-style: none; margin: auto 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tags li { font-size: 0.82rem; padding: 0.1rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--stone); }
-  .body a { font-weight: 600; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.75rem 0 1.5rem; }
+  .filters button { font: inherit; font-weight: 600; font-size: 0.95rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 1rem; cursor: pointer; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .proj { padding: 1.6rem 1.25rem; margin: 0 -1.25rem; border-radius: 20px; transition: background 0.2s; }
+  .proj + .proj { border-top: 1px solid var(--line); border-radius: 20px; }
+  .proj[hidden] { display: none; }
+  .proj:hover { background: var(--soft); }
+  .proj h3 { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 0.5rem; }
+  .proj .tags { color: var(--gray); font-size: 0.93rem; margin-bottom: 0.6rem; }
+  .proj a { font-weight: 700; }
 
-  /* Perjalanan */
-  ol.time { list-style: none; margin: 0; padding: 0 0 0 1.75rem; border-left: 3px solid var(--moss); max-width: 46rem; }
-  ol.time li { position: relative; padding: 0 0 2.25rem 1.5rem; }
-  ol.time li:last-child { padding-bottom: 0; }
-  ol.time li::before {
-    content: ""; position: absolute; left: calc(-1.75rem - 9px); top: 0.35rem;
-    width: 15px; height: 15px; background: var(--sand); border: 3px solid var(--ochre); border-radius: 50%;
-  }
-  ol.time time { font-weight: 600; color: var(--ochre-text); }
-  ol.time h3 { font-family: var(--serif); font-size: 1.25rem; margin: 0.1rem 0 0.3rem; }
-  ol.time p { margin: 0; color: var(--stone); }
+  .skills { display: grid; gap: 1.5rem; }
+  .skills h3 { font-size: 0.95rem; color: var(--gray); font-weight: 500; margin: 0 0 0.5rem; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chips li { background: var(--soft); border-radius: 999px; padding: 0.2rem 1rem; font-weight: 500; }
 
-  /* Keahlian */
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .skills h3 { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 0.8rem; color: var(--moss-dark); }
-  .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .skills li { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 0.3rem 0.8rem; font-weight: 500; }
+  .mail { font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -0.03em; word-break: break-word; }
+  .links { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .links a { display: inline-block; border: 1px solid var(--ink); border-radius: 999px; padding: 0.4rem 1.2rem; font-weight: 600; text-decoration: none; }
+  .links a:hover { background: var(--ink); color: #fff; }
+  footer { padding: 2rem 0 2.5rem; color: var(--gray); font-size: 0.9rem; }
 
-  /* Kontak */
-  .contact { background: var(--moss); color: var(--bark); border-top: 0 !important; }
-  .contact h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); max-width: 14ch; }
-  .contact a { color: var(--bark); }
-  .contact a:hover { color: var(--bark); text-decoration-thickness: 3px; }
-  .contact .mail { font-family: var(--serif); font-size: clamp(1.3rem, 3.2vw, 2rem); font-weight: 700; }
-  .contact ul { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
-  footer { padding: 1.5rem 0; color: var(--stone); font-size: 0.9rem; }
-
-  @media (max-width: 820px) {
-    .about, .skills { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: 1fr; }
-    .card.big { flex-direction: column; }
-    .card.big .thumb { flex-basis: auto; min-height: 8rem; }
-    nav a.l { display: none; }
-    .hero .w { padding-top: 3rem; padding-bottom: 4rem; grid-template-columns: 1fr; gap: 2.5rem; }
-    .photo { order: -1; width: 220px; }
+  @media (max-width: 860px) {
+    .side { position: relative; inset: auto; width: 100%; height: 82svh; min-height: 460px; }
+    .side .ph { font-size: 8rem; }
+    .cap { padding: 2rem 1.5rem; }
+    .main { margin-left: 0; padding: 0 1.5rem; }
+    .top { justify-content: flex-start; overflow-x: auto; }
+    .top a { white-space: nowrap; }
     section { padding: 3.5rem 0; }
+    .proj { margin: 0 -0.75rem; padding: 1.4rem 0.75rem; }
   }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="w">
-    <a class="brand" href="#atas">AR</a>
-    <nav aria-label="Navigasi utama">
-      <a class="l" href="#tentang">Tentang</a>
-      <a class="l" href="#proyek">Proyek</a>
-      <a class="l" href="#perjalanan">Perjalanan</a>
-      <a class="l" href="#keahlian">Keahlian</a>
-      <a class="l" href="#kontak">Kontak</a>
-    </nav>
+<aside class="side" id="atas">
+  <span class="ph" aria-hidden="true">AR</span>
+  <img src="foto.jpg" alt="Foto profil Achmad Rasya Adiwidjaya" onerror="this.remove()">
+  <div class="cap">
+    <p class="status"><i></i>Terbuka untuk magang</p>
+    <h1>Achmad Rasya Adiwidjaya</h1>
+    <p class="role">Mahasiswa Mekatronika dan Kecerdasan Buatan, Universitas Pendidikan Indonesia.</p>
   </div>
-</header>
+</aside>
 
-<main id="atas">
-  <div class="hero">
-    <svg class="topo" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-      <g transform="translate(300 300) rotate(-25)">
-        <ellipse rx="290" ry="200"/><ellipse rx="255" ry="172" cx="8" cy="-6"/>
-        <ellipse rx="220" ry="146" cx="14" cy="-10"/><ellipse rx="185" ry="120" cx="18" cy="-16"/>
-        <ellipse rx="150" ry="96" cx="20" cy="-20"/><ellipse rx="116" ry="72" cx="20" cy="-26"/>
-        <ellipse rx="84" ry="50" cx="18" cy="-30"/><ellipse rx="52" ry="29" cx="14" cy="-32"/>
-        <ellipse rx="24" ry="12" cx="10" cy="-33"/>
-      </g>
-    </svg>
-    <div class="w">
-      <div class="txt">
-      <p class="status"><i></i>Terbuka untuk magang</p>
-      <h1><span>Achmad Rasya</span><span>Adiwidjaya</span></h1>
-      <p class="lead">Mahasiswa yang membangun model prediksi, mengolah citra, dan merakit robot. Saya belajar dengan cara mengerjakan proyek sampai jalan.</p>
-      <div class="cta">
-        <a class="btn fill" href="#proyek">Lihat proyek</a>
-        <a class="btn line" href="#kontak">Hubungi saya</a>
-      </div>
-      </div>
-      <figure class="photo">
-        <span class="ph" aria-hidden="true">AR</span>
-        <img src="foto.jpeg" alt="Foto profil Achmad Rasya Adiwidjaya" width="320" height="400" onerror="this.remove()">
-      </figure>
-    </div>
-  </div>
+<div class="main">
+  <nav class="top" aria-label="Navigasi utama">
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#keahlian">Keahlian</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
 
-  <section id="tentang">
-    <div class="w about">
-      <div>
-        <h2>Tentang saya</h2>
-        <p>Saya mahasiswa Mekatronika dan Kecerdasan Buatan di Universitas Pendidikan Indonesia, angkatan 2024. Minat saya ada di tiga hal: machine learning untuk data nyata, computer vision, dan robotika berbasis ESP32.</p>
-        <p>Saya mencari magang di bidang [data / AI / software / robotika] untuk belajar bekerja dalam tim dan menangani masalah yang sesungguhnya.</p>
-      </div>
+  <main>
+    <section id="tentang">
+      <h2>Tentang</h2>
+      <p>Mahasiswa Mekatronika dan Kecerdasan Buatan semester 5 di Universitas Pendidikan Indonesia dengan minat di machine learning. Berpengalaman mengerjakan model prediksi kualitas udara PM2.5 dan sistem pengenalan gerakan permintaan bantuan berbasis machine learning dan internet of things. Saat ini saya mencari magang di bidang machine learning dan AI.</p>
       <dl class="facts">
-        <div><dt>Kampus</dt><dd>Universitas Pendidikan Indonesia</dd></div>
-        <div><dt>Jurusan</dt><dd>Mekatronika dan Kecerdasan Buatan</dd></div>
-        <div><dt>Fokus</dt><dd>ML, vision, robotika</dd></div>
-        <div><dt>Lokasi</dt><dd>Bandung</dd></div>
+        <dt>Kampus</dt><dd>Universitas Pendidikan Indonesia</dd>
+        <dt>Jurusan</dt><dd>Mekatronika dan Kecerdasan Buatan, S1</dd>
+        <dt>Masa studi</dt><dd>Agustus 2024 sampai sekarang (estimasi lulus 2028)</dd>
+        <dt>IPK</dt><dd>3.70 / 4.00</dd>
+        <dt>Sekolah</dt><dd>MAN 2 Kota Bandung (2021 sampai 2024)</dd>
+        <dt>Fokus</dt><dd>Machine learning, IoT</dd>
+        <dt>Lokasi</dt><dd>Bandung, Jawa Barat</dd>
       </dl>
-    </div>
-  </section>
+    </section>
 
-  <section id="proyek">
-    <div class="w">
-      <h2>Proyek pilihan</h2>
+    <section id="proyek">
+      <h2>Proyek</h2>
       <div class="filters" role="group" aria-label="Filter proyek">
         <button type="button" data-f="semua" aria-pressed="true">Semua</button>
         <button type="button" data-f="ml" aria-pressed="false">Machine learning</button>
-        <button type="button" data-f="vision" aria-pressed="false">Computer vision</button>
-        <button type="button" data-f="robot" aria-pressed="false">Robotika</button>
+        <button type="button" data-f="iot" aria-pressed="false">IoT</button>
       </div>
-      <div class="grid">
-        <article class="card big" data-c="ml">
-          <div class="thumb" aria-hidden="true">PM2.5</div>
-          <div class="body">
-            <h3>Prediksi PM2.5</h3>
-            <p>Model machine learning yang memprediksi konsentrasi PM2.5 dari data kualitas udara. [Tambahkan data yang dipakai, model terbaik, dan hasil metriknya.]</p>
-            <ul class="tags"><li>Python</li><li>Machine learning</li><li>Time series</li></ul>
-            <a href="https://github.com/xxsya/PM25-prediction">Lihat kode di GitHub</a>
-          </div>
-        </article>
+      <article class="proj" data-c="ml">
+        <h3>Prediksi PM2.5 Bandung, 3 jam ke depan</h3>
+        <p>Model LightGBM yang memprediksi konsentrasi PM2.5 tiga jam ke depan di 5 stasiun pemantau Bandung, memakai 87.650 data sensor (Juli 2024 sampai Juni 2026). Data dibersihkan, diberi fitur waktu dan lag, lalu dievaluasi dengan temporal split: MAE 6,54 µg/m³ pada validasi dan 7,93 µg/m³ pada uji. Modelnya dipublikasikan sebagai aplikasi web Streamlit.</p>
+        <p class="tags">Python, LightGBM, Scikit-learn, Pandas, Streamlit</p>
+        <a href="https://github.com/xxsya/PM25-prediction">Lihat kode di GitHub</a>
+      </article>
+      <article class="proj" data-c="ml iot">
+        <h3>Smart SOS Gesture Wristband</h3>
+        <p>Gelang permintaan bantuan berbasis gestur. Saya anggota Divisi AI: membandingkan 5 algoritma klasifikasi dan bereksperimen dengan jumlah fitur (5 sampai 38) untuk menentukan fitur model. Hasil tim: Random Forest 10 pohon dengan 38 fitur domain waktu dari 11 subjek mencapai F1 0,93, recall SOS 95,35%, dan false alarm 0,80%. Model diekspor ke C++ (21,62 KB) dan berjalan di ESP32-S3.</p>
+        <p class="tags">ESP32-S3, TinyML, Random Forest, Python, Polars, C++</p>
+        <a href="https://github.com/xxsya/iot-akhir-uas-ai">Lihat kode di GitHub</a>
+      </article>
+      <article class="proj" data-c="ml">
+        <h3>Human Activity Recognition: k-NN vs Decision Tree</h3>
+        <p>Klasifikasi 6 aktivitas manusia dari 561 fitur sensor smartphone (dataset UCI HAR), lengkap dengan EDA, preprocessing (SMOTE, StandardScaler), dan tuning GridSearchCV dengan metrik F1-macro. k-NN terbaik dengan akurasi 90,46% (F1 0,90) dibanding Decision Tree 85,95%, tetapi Decision Tree jauh lebih cepat saat inferensi dan aturannya mudah dibaca.</p>
+        <p class="tags">Python, Scikit-learn, SMOTE, GridSearchCV</p>
+        <a href="https://github.com/xxsya/har-knn-decision-tree">Lihat kode di GitHub</a>
+      </article>
+    </section>
 
-        <article class="card" data-c="robot">
-          <div class="thumb" aria-hidden="true">Robot</div>
-          <div class="body">
-            <h3>Robot line follower pemadam api</h3>
-            <p>Robot dua roda yang mengikuti garis dan memadamkan api lilin dengan kipas, dalam batas ukuran 25 x 25 x 25 cm. Sasis saya rancang di Fusion 360.</p>
-            <ul class="tags"><li>Arduino Uno</li><li>Fusion 360</li><li>Elektronika</li></ul>
-            <a href="#">Tambahkan tautan foto atau video</a>
-          </div>
-        </article>
-
-        <article class="card" data-c="vision">
-          <div class="thumb" aria-hidden="true">CV</div>
-          <div class="body">
-            <h3>Segmentasi bunga</h3>
-            <p>Memisahkan bunga dari latar belakang dengan Gaussian Blur, deteksi tepi Canny, dan masking warna HSV.</p>
-            <ul class="tags"><li>Python</li><li>OpenCV</li><li>Pengolahan citra</li></ul>
-            <a href="#">Tambahkan tautan notebook</a>
-          </div>
-        </article>
-
-        <article class="card" data-c="ml">
-          <div class="thumb" aria-hidden="true">ML</div>
-          <div class="body">
-            <h3>Deteksi gangguan listrik</h3>
-            <p>Membandingkan Decision Tree dan kNN untuk mengklasifikasikan jenis gangguan pada dataset Electrical Fault Detection.</p>
-            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Klasifikasi</li></ul>
-            <a href="#">Tambahkan tautan laporan</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="perjalanan">
-    <div class="w">
-      <h2>Perjalanan</h2>
-      <ol class="time">
-        <li><time>[Tahun] sampai sekarang</time><h3>Mahasiswa Mekatronika dan Kecerdasan Buatan, Universitas Pendidikan Indonesia</h3><p>[Tambahkan IPK, beasiswa, atau organisasi yang relevan.]</p></li>
-        <li><time>2026</time><h3>Proyek machine learning dan computer vision</h3><p>Mengerjakan prediksi PM2.5, klasifikasi gangguan listrik, dan segmentasi citra bunga.</p></li>
-        <li><time>2026</time><h3>Robot line follower pemadam api</h3><p>Merancang sasis, merakit elektronik, dan memprogram robot dengan Arduino Uno.</p></li>
-        <li><time>Berikutnya</time><h3>Magang</h3><p>Mencari tempat untuk menerapkan semua ini dalam pekerjaan tim.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="keahlian">
-    <div class="w">
+    <section id="keahlian">
       <h2>Keahlian</h2>
       <div class="skills">
-        <div><h3>Bahasa</h3><ul><li>Python</li><li>C/C++</li></ul></div>
-        <div><h3>Data dan AI</h3><ul><li>scikit-learn</li><li>OpenCV</li><li>Pandas</li><li>NumPy</li></ul></div>
-        <div><h3>Perangkat</h3><ul><li>Git</li><li>GitHub</li><li>Jupyter</li><li>Fusion 360</li><li>Arduino</li></ul></div>
+        <div><h3>Teknis</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>C/C++</li><li>SQL</li><li>Figma</li><li>Arduino</li><li>ESP32</li><li>Git</li></ul></div>
+        <div><h3>Tools</h3><ul class="chips"><li>VS Code</li><li>Google Colab</li><li>Arduino IDE</li></ul></div>
+        <div><h3>Bahasa</h3><ul class="chips"><li>Indonesia (native)</li><li>Inggris (aktif)</li></ul></div>
+        <div><h3>Soft skill</h3><ul class="chips"><li>Kerja tim</li><li>Public speaking</li><li>Manajemen waktu</li></ul></div>
+        <div><h3>Sertifikasi dan pelatihan</h3><ul class="chips"><li>Overview of AI, ICT Academy (2026)</li></ul></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="kontak" class="contact">
-    <div class="w">
-      <h2>Mari ngobrol soal magang.</h2>
-      <p><a class="mail" href="mailto:emailkamu@example.com">emailkamu@example.com</a></p>
-      <ul>
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <p>Terbuka untuk magang dan diskusi proyek.</p>
+      <a class="mail" href="mailto:rasya.achmad06@gmail.com">rasya.achmad06@gmail.com</a>
+      <ul class="links">
         <li><a href="https://github.com/xxsya">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/username-kamu">LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/in/achmad-rasya-adiwidjaya-3713b8307/">LinkedIn</a></li>
       </ul>
-    </div>
-  </section>
-</main>
-<footer><div class="w">&copy; 2026 Achmad Rasya Adiwidjaya</div></footer>
+    </section>
+  </main>
+  <footer>&copy; 2026 Achmad Rasya Adiwidjaya</footer>
+</div>
 
 <script>
   var btns = document.querySelectorAll(".filters button");
-  var cards = document.querySelectorAll(".card");
+  var items = document.querySelectorAll(".proj");
   btns.forEach(function (b) {
     b.addEventListener("click", function () {
       btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      cards.forEach(function (c) { c.hidden = b.dataset.f !== "semua" && c.dataset.c !== b.dataset.f; });
+      items.forEach(function (p) { p.hidden = b.dataset.f !== "semua" && p.dataset.c.split(" ").indexOf(b.dataset.f) < 0; });
     });
   });
-
-  var links = document.querySelectorAll("nav a.l");
+  var links = document.querySelectorAll(".top a");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting) {
